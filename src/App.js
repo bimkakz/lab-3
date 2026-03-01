@@ -1,23 +1,18 @@
-import logo from './logo.svg';
-import './App.css';
+import CounterApp from './Lab_03/task1/CounterApp';
+import UserProfile from './Lab_03/task2/UserProfile';
+import React, { useState } from 'react';
 
 function App() {
+  const [userId, setUserId] = useState(1);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <CounterApp />
+      <hr />
+      <h1>Lab 3.2: User Profile</h1>
+      <button onClick={() => setUserId(1)}>User 1</button>
+      <button onClick={() => setUserId(2)}>User 2</button>
+      <UserProfile userId={userId} />
     </div>
   );
 }
